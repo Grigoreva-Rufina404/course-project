@@ -1,17 +1,31 @@
 #include <iostream>
 #include <memory>
 #include <utility>
+#include <string_view>
 
 #include "BaseItem.hpp"
 #include "Weapon.hpp"
 #include "Consumable.hpp"
 #include "QuestItem.hpp"
 #include "Enemy.hpp"
+#include "Armor.hpp"
+#include "IEquipped.hpp"
 
 // Структура для демонстрации поверхностного копирования
 struct ShallowCopyDemo {
     std::shared_ptr<EnemyStats> stats;
 };
+
+// Метод для демонстрации интерфейса
+void Equipment(IEquipped& item, std::string_view player) {
+    item.Equip(player);
+
+    if (item.IsEquipped()) {
+        std::cout << "Item is equipped. \n";
+    }
+
+    item.TakeOff();
+}
 
 int main() {
     // Массив предметов разных дочерних классов
@@ -20,6 +34,36 @@ int main() {
         std::make_unique<Consumable>( "Potion", 50, EffectType::HealthRestoration),
         std::make_unique<QuestItem>("Ancient key")
     };
+
+    // Демонстрация интерфейса
+    Weapon sword("Sword", 20);
+    Armor armor("Armor", 10);
+
+    std::cout << "\n=== Interface demonstration ===\n";
+
+    Equipment(sword, "Player");
+    Equipment(armor, "Player");
+
+    // Демонстрация раннего связывания
+    std::cout << "\n=== Early binding ===\n";
+
+    Weapon* weaponPtr = &sword;
+    Armor* armorPtr = &armor;
+
+    BaseItem* basePtr1 = weaponPtr;
+    BaseItem* basePtr2 = armorPtr;
+
+    std::cout << weaponPtr->GetKind() << "\n";
+    std::cout << armorPtr->GetKind() << "\n";
+
+    std::cout << basePtr1->GetKind() << "\n";
+    std::cout << basePtr2->GetKind() << "\n";
+
+    // Демонстрация позднего связывания
+    std::cout << "\n=== Late binding ===\n";
+
+    std::cout << basePtr1->Describe() << "\n";
+    std::cout << basePtr2->Describe() << "\n";
 
     // Демонстрация полиморфизма
     std::cout << "\n=== Item descriptions ===\n";
@@ -86,7 +130,7 @@ int main() {
     std::cout << "Original damage: " << original.stats->damage << '\n';
 
     std::cout << "Copy damage: " << copy.stats->damage << '\n';
-
+    
     // Демонстрация глубокого копирования
     std::cout << "\n=== Deep copy ===\n";
 

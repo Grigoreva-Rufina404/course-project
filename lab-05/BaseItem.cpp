@@ -24,3 +24,7 @@ std::string BaseItem::Describe() const {
 BaseItem::~BaseItem() {
 	std::cout << "The object is destroyed: " << m_name << '\n';
 }
+
+std::string BaseItem::GetKind() const {
+	return "Base Item";
+}

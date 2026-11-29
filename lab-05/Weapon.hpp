@@ -1,12 +1,15 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 
 #include "BaseItem.hpp"
+#include "IEquipped.hpp"
 
 // Класс оружия
-class Weapon : public BaseItem {
+class Weapon : public BaseItem, public IEquipped {
 private:
+	bool m_equipped{ false };
 	int m_damage;
 
 public:
@@ -24,6 +27,16 @@ public:
 	void Use() const override;
 	std::string Describe() const override;
 
+	// Невертуальный метод
+	std::string GetKind() const;
+
 	// Создаёт копию объекта Weapon и возвращает её через указатель на базовый класс BaseItem
 	std::unique_ptr<BaseItem> Clone() const override;
+
+	void Equip(std::string_view player) override;
+	void TakeOff() override;
+
+	bool IsEquipped() const override {
+		return m_equipped;
+	}
 };

@@ -1,5 +1,6 @@
 #include <iostream>
 #include <utility>
+#include <string_view>
 
 #include "Weapon.hpp"
 
@@ -38,4 +39,18 @@ std::string Weapon::Describe() const {
 // Создаёт полную копию текущего объекта Weapon
 std::unique_ptr<BaseItem> Weapon::Clone() const {
 	return std::make_unique<Weapon>(*this);
+}
+
+std::string Weapon::GetKind() const {
+	return "Weapon";
+}
+
+void Weapon::Equip(std::string_view player) {
+	m_equipped = true;
+	std::cout << player << " equipped weapon: " << m_name << '\n';
+}
+
+void Weapon::TakeOff() {
+	m_equipped = false;
+	std::cout << "Weapon is removed: " << m_name << '\n';
 }

@@ -24,5 +24,8 @@ public:
 	virtual void Use() const = 0;
 	virtual std::string Describe() const;
 
+	// Невертуальный метод
+	std::string GetKind() const;
+
 	virtual std::unique_ptr<BaseItem> Clone() const = 0;
 };

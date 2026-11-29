@@ -16,7 +16,7 @@ struct ShallowCopyDemo {
     std::shared_ptr<EnemyStats> stats;
 };
 
-// Метод для демонстрации интерфейса
+// Функция для демонстрации интерфейса
 void Equipment(IEquipped& item, std::string_view player) {
     item.Equip(player);
 
@@ -27,12 +27,23 @@ void Equipment(IEquipped& item, std::string_view player) {
     item.TakeOff();
 }
 
+// Функция для демонстрации проверки типа
+void TryEquip(BaseItem& item, std::string_view player) {
+    if (auto* equipped = dynamic_cast<IEquipped*>(&item)) {
+        equipped->Equip(player);
+    }
+    else {
+        std::cout << item.Describe() << ": cannot be equipped.\n";
+    }
+}
+
 int main() {
     // Массив предметов разных дочерних классов
     std::unique_ptr<BaseItem> items[] = {
         std::make_unique<Weapon>("Sword", 20),
-        std::make_unique<Consumable>( "Potion", 50, EffectType::HealthRestoration),
-        std::make_unique<QuestItem>("Ancient key")
+        std::make_unique<Consumable>("Potion", 50, EffectType::HealthRestoration),
+        std::make_unique<QuestItem>("Ancient key"),
+        std::make_unique<Armor>("Armor", 30)
     };
 
     // Демонстрация интерфейса
@@ -64,6 +75,16 @@ int main() {
 
     std::cout << basePtr1->Describe() << "\n";
     std::cout << basePtr2->Describe() << "\n";
+
+    // Демонстрация проверки типа
+    std::cout << "\n=== Dynamic cast ===\n";
+
+    TryEquip(sword, "Player");
+    TryEquip(armor, "Player");
+
+    for (const auto& item : items) {
+        TryEquip(*item, "Player");
+    }
 
     // Демонстрация полиморфизма
     std::cout << "\n=== Item descriptions ===\n";

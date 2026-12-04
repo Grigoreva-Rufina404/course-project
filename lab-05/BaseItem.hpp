@@ -1,5 +1,4 @@
 #pragma once
-
 #include <string>
 #include <memory>
 
@@ -18,13 +17,13 @@ public:
 	explicit BaseItem(std::string name);
 	BaseItem();
 
-	virtual ~BaseItem();
+	virtual ~BaseItem() noexcept;
 
-	// Чисто виртуальные методы
+	// Виртуальные методы
 	virtual void Use() const = 0;
 	virtual std::string Describe() const;
 
-	// Невертуальный метод
+	// Невиртуальный метод
 	std::string GetKind() const;
 
 	virtual std::unique_ptr<BaseItem> Clone() const = 0;

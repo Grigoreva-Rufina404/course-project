@@ -2,14 +2,15 @@
 
 #include <string>
 #include <memory>
+#include <string_view>
+
+#include "IEnemyBehavior.hpp"
 
 // Предварительные объявления классов
-class Enemy;
 class EnemyInspector;
 
 // Структура с характеристиками противника
 struct EnemyStats {
-	int damage{ 0 };
 	int defense{ 0 };
 	const std::string description{ "Default enemy" };
 };
@@ -22,9 +23,10 @@ private:
 	std::shared_ptr<EnemyStats> m_stats;
 
 	static int m_createdCount;
+	std::unique_ptr<IEnemyBehavior> m_behavior{};
 
 public:
-	Enemy(std::string name, int health, const std::shared_ptr<EnemyStats> &stats);
+	Enemy(std::string name, int health, const std::shared_ptr<EnemyStats> &stats, std::unique_ptr<IEnemyBehavior> behavior);
 	Enemy();
 
 	// Конструктор копирования и оператор копирующего присваивания
@@ -35,15 +37,17 @@ public:
 	Enemy(Enemy&& other) noexcept;
 	Enemy& operator=(Enemy&& other) noexcept = default;
 
-	// Изменяет и возвращает значение урона противника
-	void SetDamage(int damage);
-	int GetDamage() const;
-
 	void SendTo(const EnemyInspector& inspector) const;
 
 	static int GetCreatedCount();
 
-	~Enemy();
+	void SetBehavior(std::unique_ptr<IEnemyBehavior> behavior);
+	int CalculateDamage() const;
+
+	void SetDefense(int defense);
+	int GetDefense() const;
+
+	~Enemy() noexcept;
 };
 
 // Класс для получения информации о противнике

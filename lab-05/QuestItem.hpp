@@ -1,6 +1,8 @@
 #pragma once
 
 #include <string>
+#include <memory>
+#include <string_view>
 
 #include "BaseItem.hpp"
 
@@ -15,7 +17,7 @@ public:
 	QuestItem& operator=(const QuestItem& other) = default;
 	QuestItem& operator=(QuestItem&& other) noexcept = default;
 
-	~QuestItem() override;
+	~QuestItem() noexcept override;
 
 	// Реализация использования сюжетного предмета
 	void Use() const override;

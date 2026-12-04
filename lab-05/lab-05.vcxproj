@@ -127,10 +127,15 @@
   <ItemGroup>
     <ClCompile Include="Armor.cpp" />
     <ClCompile Include="BaseItem.cpp" />
+    <ClCompile Include="BossBehavior.cpp" />
     <ClCompile Include="Consumable.cpp" />
+    <ClCompile Include="EasyEnemyBehavior.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="HardEnemyBehavior.cpp" />
+    <ClCompile Include="InvalidGameData.cpp" />
     <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MiniBossBehavior.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="QuestItem.cpp" />
     <ClCompile Include="Weapon.cpp" />
@@ -138,10 +143,17 @@
   <ItemGroup>
     <ClInclude Include="Armor.hpp" />
     <ClInclude Include="BaseItem.hpp" />
+    <ClInclude Include="BossBehavior.hpp" />
     <ClInclude Include="Consumable.hpp" />
+    <ClInclude Include="EasyEnemyBehavior.hpp" />
     <ClInclude Include="Enemy.hpp" />
+    <ClInclude Include="HardEnemyBehavior.hpp" />
+    <ClInclude Include="IEnemyBehavior.hpp" />
     <ClInclude Include="IEquipped.hpp" />
+    <ClInclude Include="InvalidGameData.hpp" />
     <ClInclude Include="Inventory.hpp" />
+    <ClInclude Include="InventoryFullError.hpp" />
+    <ClInclude Include="MiniBossBehavior.hpp" />
     <ClInclude Include="Player.hpp" />
     <ClInclude Include="QuestItem.hpp" />
     <ClInclude Include="Weapon.hpp" />

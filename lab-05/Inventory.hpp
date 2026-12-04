@@ -15,7 +15,7 @@ private:
 
 public:
     explicit Inventory(int capacity);
-    ~Inventory();
+    ~Inventory() noexcept;
 
     // Запрещаем копирование инвентаря
     Inventory(const Inventory&)            = delete;

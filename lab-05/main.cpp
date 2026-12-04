@@ -1,8 +1,12 @@
 #include <iostream>
 #include <memory>
 #include <utility>
-#include <string_view>
+#include <string>
+#include <stdexcept>
 
+#include "InventoryFullError.hpp"
+#include "InvalidGameData.hpp"
+#include "Inventory.hpp"
 #include "BaseItem.hpp"
 #include "Weapon.hpp"
 #include "Consumable.hpp"
@@ -10,6 +14,11 @@
 #include "Enemy.hpp"
 #include "Armor.hpp"
 #include "IEquipped.hpp"
+#include "IEnemyBehavior.hpp"
+#include "BossBehavior.hpp"
+#include "MiniBossBehavior.hpp"
+#include "EasyEnemyBehavior.hpp"
+#include "HardEnemyBehavior.hpp"
 
 // Структура для демонстрации поверхностного копирования
 struct ShallowCopyDemo {
@@ -17,7 +26,7 @@ struct ShallowCopyDemo {
 };
 
 // Функция для демонстрации интерфейса
-void Equipment(IEquipped& item, std::string_view player) {
+void EquipAndTakeOff(IEquipped& item, std::string_view player) {
     item.Equip(player);
 
     if (item.IsEquipped()) {
@@ -27,7 +36,7 @@ void Equipment(IEquipped& item, std::string_view player) {
     item.TakeOff();
 }
 
-// Функция для демонстрации проверки типа
+// Функция для проверки типа
 void TryEquip(BaseItem& item, std::string_view player) {
     if (auto* equipped = dynamic_cast<IEquipped*>(&item)) {
         equipped->Equip(player);
@@ -38,156 +47,224 @@ void TryEquip(BaseItem& item, std::string_view player) {
 }
 
 int main() {
-    // Массив предметов разных дочерних классов
-    std::unique_ptr<BaseItem> items[] = {
-        std::make_unique<Weapon>("Sword", 20),
-        std::make_unique<Consumable>("Potion", 50, EffectType::HealthRestoration),
-        std::make_unique<QuestItem>("Ancient key"),
-        std::make_unique<Armor>("Armor", 30)
-    };
+    try {
+        // Массив предметов разных дочерних классов
+        std::unique_ptr<BaseItem> items[] = {
+            std::make_unique<Weapon>("Dull sword", 20),
+            std::make_unique<Armor>("Lightweight breastplate", 30),
+            std::make_unique<Consumable>("Potion", 50, EffectType::HealthRestoration),
+            std::make_unique<QuestItem>("Ancient key")
+        };
 
-    // Демонстрация интерфейса
-    Weapon sword("Sword", 20);
-    Armor armor("Armor", 10);
+        // Демонстрация интерфейса
+        Weapon sword("Sword", 20);
+        Armor armor("Armor", 10);
 
-    std::cout << "\n=== Interface demonstration ===\n";
+        std::cout << "\n=== Interface demonstration ===\n";
 
-    Equipment(sword, "Player");
-    Equipment(armor, "Player");
+        EquipAndTakeOff(sword, "Player");
+        EquipAndTakeOff(armor, "Player");
 
-    // Демонстрация раннего связывания
-    std::cout << "\n=== Early binding ===\n";
+        // Демонстрация раннего связывания
+        std::cout << "\n=== Early binding ===\n";
 
-    Weapon* weaponPtr = &sword;
-    Armor* armorPtr = &armor;
+        Weapon* weaponPtr = &sword;
+        Armor* armorPtr = &armor;
 
-    BaseItem* basePtr1 = weaponPtr;
-    BaseItem* basePtr2 = armorPtr;
+        BaseItem* basePtr1 = weaponPtr;
+        BaseItem* basePtr2 = armorPtr;
 
-    std::cout << weaponPtr->GetKind() << "\n";
-    std::cout << armorPtr->GetKind() << "\n";
+        std::cout << weaponPtr->GetKind() << "\n";
+        std::cout << armorPtr->GetKind() << "\n";
 
-    std::cout << basePtr1->GetKind() << "\n";
-    std::cout << basePtr2->GetKind() << "\n";
+        std::cout << basePtr1->GetKind() << "\n";
+        std::cout << basePtr2->GetKind() << "\n";
 
-    // Демонстрация позднего связывания
-    std::cout << "\n=== Late binding ===\n";
+        // Демонстрация позднего связывания
+        std::cout << "\n=== Late binding ===\n";
 
-    std::cout << basePtr1->Describe() << "\n";
-    std::cout << basePtr2->Describe() << "\n";
+        std::cout << basePtr1->Describe() << "\n";
+        std::cout << basePtr2->Describe() << "\n";
 
-    // Демонстрация проверки типа
-    std::cout << "\n=== Dynamic cast ===\n";
+        // Демонстрация проверки типа
+        std::cout << "\n=== Dynamic cast ===\n";
 
-    TryEquip(sword, "Player");
-    TryEquip(armor, "Player");
+        TryEquip(sword, "Player");
+        TryEquip(armor, "Player");
 
-    for (const auto& item : items) {
-        TryEquip(*item, "Player");
+        for (const auto& item : items) {
+            TryEquip(*item, "Player");
+        }
+
+        // Демонстрация полиморфизма
+        std::cout << "\n=== Item descriptions ===\n";
+
+        for (const auto& item : items) {
+            std::cout << item->Describe() << "\n";
+        }
+
+        // Демонстрация чисто виртуального метода Use()
+        std::cout << "\n=== Using items ===\n";
+
+        for (const auto& item : items) {
+            item->Use();
+        }
+
+        // Демонстрация виртуального метода Clone()
+        std::cout << "\n=== Cloning ===\n";
+
+        for (const auto& item : items) {
+            std::unique_ptr<BaseItem> copy = item->Clone();
+
+            std::cout << "Original: " << item->Describe() << "\n";
+            std::cout << "Copy: " << copy->Describe() << "\n";
+        }
+
+        // Демонстрация основных операций со строками.
+        std::cout << "\n=== String operations ===\n";
+
+        std::string itemName = "Ancient key";
+
+        // Конкатенация
+        std::string description = "Quest item: " + itemName;
+        std::cout << "Concatenation: " << description << "\n";
+
+        // Поиск
+        std::size_t position = itemName.find("key");
+        std::cout << "Find: " << position << "\n";
+
+        // Выделение подстроки
+        std::string part = itemName.substr(0, 7);
+        std::cout << "Substring: " << part << "\n";
+
+        // Сравнение
+        std::string anotherName = "Ancient key";
+
+        if (itemName == anotherName) {
+            std::cout << "Names are equal\n";
+        }
+        else {
+            std::cout << "Names are different\n";
+        }
+
+        // Демонстрация поверхностного копирования
+        std::cout << "\n=== Shallow copy ===\n";
+
+        auto stats = std::make_shared<EnemyStats>();
+        stats->defense = 10;
+
+        ShallowCopyDemo original{ stats };
+        ShallowCopyDemo copy = original;
+
+        copy.stats->defense = 50;
+
+        std::cout << "Original defense: " << original.stats->defense << "\n";
+
+        std::cout << "Copy defense: " << copy.stats->defense << "\n";
+
+        // Демонстрация глубокого копирования
+        std::cout << "\n=== Deep copy ===\n";
+
+        auto enemyStats = std::make_shared<EnemyStats>();
+        enemyStats->defense = 10;
+
+        Enemy enemyOriginal("Deceased", 100, enemyStats, std::make_unique<EasyEnemyBehavior>());
+        Enemy enemyCopy = enemyOriginal;
+
+        std::cout << "Created enemies: " << Enemy::GetCreatedCount() << "\n";
+
+        enemyCopy.SetDefense(50);
+
+        std::cout << "Original defense: " << enemyOriginal.GetDefense() << "\n";
+
+        std::cout << "Copy defense: " << enemyCopy.GetDefense() << "\n";
+
+        // Демонстрация конфигурирования поведения
+        std::cout << "\n===  Enemy behavior ===\n";
+
+        Enemy easyEnemy("Easy enemy", 100, enemyStats, std::make_unique<EasyEnemyBehavior>());
+        Enemy hardEnemy("Hard enemy", 100, enemyStats, std::make_unique<HardEnemyBehavior>());
+        Enemy miniBoss("Mini-boss", 100, enemyStats, std::make_unique<MiniBossBehavior>());
+        Enemy boss("Boss", 100, enemyStats, std::make_unique<BossBehavior>());
+
+        std::cout << "Easy enemy damage: " << easyEnemy.CalculateDamage() << "\n";
+        std::cout << "Hard enemy damage: " << hardEnemy.CalculateDamage() << "\n";
+        std::cout << "Mini-boss damage: " << miniBoss.CalculateDamage() << "\n";
+        std::cout << "Boss damage: " << boss.CalculateDamage() << "\n";
+
+        // Изменение поведения во время работы программы
+        std::cout << "\n=== Change enemy behavior ===\n";
+
+        easyEnemy.SetBehavior(std::make_unique<BossBehavior>());
+
+        std::cout << "Easy enemy new damage: " << easyEnemy.CalculateDamage() << "\n";
+
+        // Демонстрация передачи текущего объекта инспектору
+        EnemyInspector inspector;
+        enemyOriginal.SendTo(inspector);
+
+        // Демонстрация конструктора по умолчанию
+        std::cout << "\n=== Default constructor ===\n";
+        Enemy defaultEnemy;
+
+        // Демонстрация конструктора перемещения
+        std::cout << "\n=== Move constructor ===\n";
+        Enemy movedEnemy = std::move(enemyCopy);
+
+        // Демонстрация оператора копирующего присваивания.
+        std::cout << "\n=== Copy assignment ===\n";
+
+        Enemy assignedEnemy;
+        assignedEnemy = enemyOriginal;
+
+        std::cout << "Created enemies: " << Enemy::GetCreatedCount() << "\n";
+
+        // Демонстрация обработки исключений
+        std::cout << "\n=== Exception handling ===\n";
+
+        try {
+            Weapon invalidWeapon("Invalid sword", -20);
+        }
+        catch (const InvalidGameData& e) {
+            std::cout << "Caught invalid game data: " << e.what() << "\n";
+        }
+
+        try {
+            Armor invalidArmor("Invalid armor", -10);
+        }
+        catch (const InvalidGameData& e) {
+            std::cout << "Caught invalid game data: " << e.what() << "\n";
+        }
+
+        // Демонстрация переполнения инвентаря
+        std::cout << "\n=== Inventory exception ===\n";
+
+        Inventory testInventory(1);
+        auto testItem = std::make_shared<Weapon>("Test sword", 10);
+
+        testInventory.AddItem(testItem);
+
+        try {
+            testInventory.AddItem(testItem);
+        }
+        catch (const InventoryFullError& e) {
+            std::cout << "Caught inventory full error: " << e.what() << "\n";
+        }
+        catch (const std::runtime_error& e) {
+            std::cout << "Caught runtime error: " << e.what() << "\n";
+        }
     }
 
-    // Демонстрация полиморфизма
-    std::cout << "\n=== Item descriptions ===\n";
-
-    for (const auto& item : items) {
-        std::cout << item->Describe() << '\n';
+    catch (const InvalidGameData& e) {
+        std::cerr << "Invalid game data: " << e.what() << "\n";
+        return 1;
     }
 
-    // Демонстрация чисто виртуального метода Use()
-    std::cout << "\n=== Using items ===\n";
-
-    for (const auto& item : items) {
-        item->Use();
+    catch (const std::exception& e) {
+        std::cerr << "Unexpected error: " << e.what() << "\n";
+        return 1;
     }
-
-    // Демонстрация виртуального метода Clone()
-    std::cout << "\n=== Cloning ===\n";
-
-    for (const auto& item : items) {
-        std::unique_ptr<BaseItem> copy = item->Clone();
-
-        std::cout << "Original: " << item->Describe() << '\n';
-        std::cout << "Copy: " << copy->Describe() << '\n';
-    }
-
-    // Демонстрация основных операций со строками.
-    std::cout << "\n=== String operations ===\n";
-
-    std::string itemName = "Ancient key";
-
-    // Конкатенация
-    std::string description = "Quest item: " + itemName;
-    std::cout << "Concatenation: " << description << '\n';
-
-    // Поиск
-    std::size_t position = itemName.find("key");
-    std::cout << "Find: " << position << '\n';
-
-    // Выделение подстроки
-    std::string part = itemName.substr(0, 7);
-    std::cout << "Substring: " << part << '\n';
-
-    // Сравнение
-    std::string anotherName = "Ancient key";
-
-    if (itemName == anotherName) {
-        std::cout << "Names are equal\n";
-    }
-    else {
-        std::cout << "Names are different\n";
-    }
-
-    // Демонстрация поверхностного копирования
-    std::cout << "\n=== Shallow copy ===\n";
-
-    auto stats = std::make_shared<EnemyStats>();
-    stats->damage = 10;
-
-    ShallowCopyDemo original{ stats };
-    ShallowCopyDemo copy = original;
-
-    copy.stats->damage = 50;
-
-    std::cout << "Original damage: " << original.stats->damage << '\n';
-
-    std::cout << "Copy damage: " << copy.stats->damage << '\n';
-    
-    // Демонстрация глубокого копирования
-    std::cout << "\n=== Deep copy ===\n";
-
-    auto enemyStats = std::make_shared<EnemyStats>();
-    enemyStats->damage = 10;
-
-    Enemy enemyOriginal("Deceased", 100, enemyStats);
-    Enemy enemyCopy = enemyOriginal;
-
-    std::cout << "Created enemies: " << Enemy::GetCreatedCount() << '\n';
-
-    enemyCopy.SetDamage(50);
-
-    std::cout << "Original damage: " << enemyOriginal.GetDamage() << '\n';
-
-    std::cout << "Copy damage: " << enemyCopy.GetDamage() << '\n';
-
-    // Демонстрация передачи текущего объекта инспектору
-    EnemyInspector inspector;
-    enemyOriginal.SendTo(inspector);
-
-    // Демонстрация конструктора по умолчанию
-    std::cout << "\n=== Default constructor ===\n";
-    Enemy defaultEnemy;
-
-    // Демонстрация конструктора перемещения
-    std::cout << "\n=== Move constructor ===\n";
-    Enemy movedEnemy = std::move(enemyCopy);
-
-    // Демонстрация оператора копирующего присваивания.
-    std::cout << "\n=== Copy assignment ===\n";
-
-    Enemy assignedEnemy;
-    assignedEnemy = enemyOriginal;
-
-    std::cout << "Created enemies: " << Enemy::GetCreatedCount() << '\n';
 
     return 0;
+
 }

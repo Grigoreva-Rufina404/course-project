@@ -1,8 +1,5 @@
 #pragma once
 
-#include <memory>
-#include <string>
-
 #include "Inventory.hpp"
 #include "BaseItem.hpp"
 
@@ -15,7 +12,7 @@ private:
 
 public:
     Player(std::string name, int health, int inventoryCapacity);
-    ~Player();
+    ~Player() noexcept;
 
     void TakeDamage(int damage);    // Уменьшает здоровье персонажа
     void Heal(int heal);            // Восстанавливает здоровье персонажа

@@ -1,6 +1,8 @@
 #pragma once
 
 #include <string>
+#include <memory>
+#include <string_view>
 
 #include "BaseItem.hpp"
 
@@ -28,7 +30,7 @@ public:
 	Consumable& operator=(const Consumable& other) = default;
 	Consumable& operator=(Consumable&& other) noexcept = default;
 
-	~Consumable() override;
+	~Consumable() noexcept override;
 
 	// Реализация использования и описания расходуемого предмета
 	void Use() const override;

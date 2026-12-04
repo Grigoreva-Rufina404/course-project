@@ -1,18 +1,23 @@
 #include <iostream>
 #include <utility>
 
+#include "InvalidGameData.hpp"
 #include "BaseItem.hpp"
 
 // Конструктор с параметрами
 BaseItem::BaseItem(std::string name)
 	: m_name{ std::move(name) } {
-	std::cout << "The object created: " << m_name << '\n';
+	if (m_name.empty()) {
+		throw InvalidGameData{ "Item name cannot be empty" };
+	}
+
+	std::cout << "The object created: " << m_name << "\n";
 }
 
 // Конструктор по умолчанию
 BaseItem::BaseItem()
     : m_name{ "Default object" } {
-    std::cout << "The object created: " << m_name << '\n';
+    std::cout << "The object created: " << m_name << "\n";
 }
 
 // Возвращает текстовое описание предмета
@@ -21,8 +26,8 @@ std::string BaseItem::Describe() const {
 }
 
 // Виртуальный деструктор базового класса
-BaseItem::~BaseItem() {
-	std::cout << "The object is destroyed: " << m_name << '\n';
+BaseItem::~BaseItem() noexcept {
+	std::cout << "The object is destroyed: " << m_name << "\n";
 }
 
 std::string BaseItem::GetKind() const {

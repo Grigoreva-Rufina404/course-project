@@ -2,13 +2,15 @@
 #include <iostream>
 #include <stdexcept>
 
+#include "InventoryFullError.hpp"
+#include "InvalidGameData.hpp"
 #include "Inventory.hpp"
 
 // Конструктор инвентаря
 Inventory::Inventory(int capacity)
     : m_capacity{ capacity } {
     if (capacity <= 0) {
-        throw std::invalid_argument("Inventory capacity must be positive");
+        throw InvalidGameData{ "Inventory capacity must be positive" };
     }
 
     m_items = std::make_unique<std::weak_ptr<BaseItem>[]>(static_cast<std::size_t>(capacity));
@@ -17,26 +19,24 @@ Inventory::Inventory(int capacity)
 }
 
 // Деструктор
-Inventory::~Inventory() {
+Inventory::~Inventory() noexcept {
     std::cout << "The inventory is destroyed\n";
 }
 
 // Добавляет предмет в инвентарь
 void Inventory::AddItem(const std::shared_ptr<BaseItem>& item) {
     if (!item) {
-        std::cout << "Cannot add an empty item reference.\n";
-        return;
+        throw InvalidGameData{ "Cannot add an empty item reference" };
     }
 
     if (m_count >= m_capacity) {
-        std::cout << "The inventory is full.\n";
+        throw InventoryFullError{ "The inventory is full" };
     }
-    else {
-        m_items[m_count] = item;
-        m_count++;
 
-        std::cout << "The item has been added to the inventory.\n";
-    }
+    m_items[m_count] = item;
+    m_count++;
+
+    std::cout << "The item has been added to the inventory.\n";
 }
 
 // Удаляет последний предмет из инвентаря
@@ -48,7 +48,7 @@ void Inventory::RemoveItem() {
         std::cout << "The item has been removed from the inventory.\n";
     }
     else {
-        std::cout << "The inventory is empty.\n";
+        throw InvalidGameData{ "Cannot remove an item from an empty inventory" };
     }
 }
 
@@ -56,7 +56,7 @@ void Inventory::RemoveItem() {
 void Inventory::ShowInventory() const {
     for (int i = 0; i < m_count; i++) {
         if (const auto item = m_items[i].lock()) {
-            std::cout << item->Describe() << '\n';
+            std::cout << item->Describe() << "\n";
         }
         else {
             std::cout << "Item is no longer available.\n";

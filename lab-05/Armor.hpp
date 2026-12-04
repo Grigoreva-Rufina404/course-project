@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <memory>
 #include <string_view>
 
 #include "BaseItem.hpp"
@@ -20,13 +21,13 @@ public:
 	Armor& operator=(const Armor& other) = default;
 	Armor& operator=(Armor&& other) noexcept = default;
 
-	~Armor() override;
+	~Armor() noexcept override;
 
-	// Реализация использования и описания оружия
+	// Реализация использования и описания брони
 	void Use() const override;
 	std::string Describe() const override;
 
-	// Невертуальный метод
+	// Невиртуальный метод
 	std::string GetKind() const;
 
 	// Создаёт копию объекта Armor и возвращает её через указатель на базовый класс BaseItem

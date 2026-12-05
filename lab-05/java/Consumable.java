@@ -5,20 +5,33 @@ public class Consumable extends BaseItem {
     public Consumable(String name, int effect, EffectType type) {
         super(name);
 
-        if(effect < 0) {
-            System.out.println("ОШИБКА: эффект не может быть отрицательным. Значение установлено 0");
-            this.effect = 0;
-        } else {
-            this.effect = effect;
+        if (effect < 0) {
+            throw new InvalidGameDataException("Эффект расходного предмета не может быть отрицательным");
         }
+        this.effect = effect;
 
         this.type = type;
+
+        System.out.println("Создан расходный предмет: " + name);
     }
 
     public Consumable() {
         super();
         this.effect = 0;
         this.type = EffectType.HEALTH_RESTORATION;
+
+        System.out.println("Создан расходный предмет: " + name);
+    }
+
+    public Consumable(Consumable other) {
+        super(other);
+        this.effect = other.effect;
+        this.type = other.type;
+    }
+
+    @Override
+    public BaseItem copy() {
+        return new Consumable(this);
     }
 
     private static String effectTypeToString(EffectType type) {

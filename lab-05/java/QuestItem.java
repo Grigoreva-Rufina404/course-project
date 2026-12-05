@@ -4,15 +4,28 @@ public final class QuestItem extends BaseItem {
 
     public QuestItem(String name) {
         super(name);
+
+        System.out.println("Создан квестовый предмет: " + name);
     }
 
     public QuestItem() {
         super();
+
+        System.out.println("Создан квестовый предмет: " + name);
+    }
+
+    public QuestItem(QuestItem other) {
+        super(other);
+    }
+
+    @Override
+    public BaseItem copy() {
+        return new QuestItem(this);
     }
 
     @Override
     public void use() {
-        System.out.println("Квестовый предмет использован: " + name);
+        System.out.println("Вы использовали квестовый предмет: " + name);
     }
 
     @Override

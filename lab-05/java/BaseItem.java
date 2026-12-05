@@ -1,10 +1,10 @@
 
-public abstract class BaseItem {
+public abstract class BaseItem implements Comparable<BaseItem> {
     protected final String name;
 
     protected BaseItem(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Название предмета не может быть пустым");
+        if (name == null || name.isEmpty()) {
+            throw new InvalidGameDataException("Название предмета не может быть пустым");
         }
 
         this.name = name;
@@ -17,14 +17,25 @@ public abstract class BaseItem {
     }
 
     protected BaseItem(BaseItem other) {
-        this(other.name);
+        this.name = other.name;
     }
 
     public String getName() {
         return name;
     }
+    
+    public static String getKind() {
+        return "Базовый предмет";
+    }
+
+    @Override
+    public int compareTo(BaseItem other) {
+        return name.compareTo(other.name);
+    }
 
     public abstract void use();
+
+    public abstract BaseItem copy();
 
     public String describe() {
         return "Предмет: " + name;

@@ -4,26 +4,20 @@ public class Player implements AutoCloseable {
     private final Inventory inventory;
 
     public Player(String name, int health, int inventoryCapacity) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Имя игрока не может быть пустым");
+        if (name == null || name.isEmpty()) {
+            throw new InvalidGameDataException("Имя игрока не может быть пустым");
+        }
+
+        if (health < 0 || health > 100) {
+            throw new InvalidGameDataException("Здоровье должно быть в диапазоне от 0 до 100");
         }
 
         this.name = name;
         this.health = health;
-        // Композиция: игрок сам создаёт инвентарь и не отдаёт его наружу.
+      
         this.inventory = new Inventory(inventoryCapacity);
 
         System.out.println("Игрок создан: " + name);
-
-        // Как в ЛР 2: сообщаем об ошибке и приводим значение к допустимому.
-        if (health < 0) {
-            System.out.println("ERROR: здоровье не может быть меньше нуля. Здоровье установлено в 0.");
-            this.health = 0;
-        }
-        if (health > 100) {
-            System.out.println("ERROR: здоровье не может превышать 100. Здоровье установлено в 100.");
-            this.health = 100;
-        }
     }
 
     public String getName() {
@@ -35,6 +29,10 @@ public class Player implements AutoCloseable {
     }
 
     public void takeDamage(int damage) {
+        if (damage < 0) {
+            throw new InvalidGameDataException("Урон не может быть отрицательным");
+        }
+
         health = health - damage;
 
         System.out.println(name + " получил урон: " + damage);
@@ -47,6 +45,10 @@ public class Player implements AutoCloseable {
     }
 
     public void heal(int amount) {
+        if (amount < 0) {
+            throw new InvalidGameDataException("Значение лечения не может быть отрицательным");
+        }
+
         health = health + amount;
 
         System.out.println(name + " получил лечение: " + amount);

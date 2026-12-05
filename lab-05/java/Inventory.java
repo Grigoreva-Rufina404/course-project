@@ -5,21 +5,22 @@ public class Inventory implements AutoCloseable {
 
     public Inventory(int capacity) {
         if (capacity <= 0) {
-            throw new IllegalArgumentException("Вместимость должна быть положительной");
+            throw new InvalidGameDataException("Вместимость должна быть положительной");
         }
         items = new BaseItem[capacity];
+
+        System.out.println("Инвентарь создан");
     }
 
     public void addItem(BaseItem item) {
         checkOpen();
 
         if (item == null) {
-            throw new IllegalArgumentException("Предмет не может быть null");
+            throw new InvalidGameDataException("Предмет не может быть null");
         }
 
         if (count >= items.length) {
-            System.out.println("Инвентарь заполнен.");
-            return;
+            throw new InventoryFullException("Инвентарь заполнен");
         }
 
         items[count] = item;
@@ -31,8 +32,7 @@ public class Inventory implements AutoCloseable {
         checkOpen();
 
         if (count == 0) {
-            System.out.println("Инвентарь пуст.");
-            return;
+            throw new InvalidGameDataException("Нельзя убрать предмет из пустого инвентаря");
         }
 
         count--;

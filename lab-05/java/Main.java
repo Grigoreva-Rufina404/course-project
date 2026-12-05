@@ -47,9 +47,6 @@ public class Main {
         } catch (InvalidGameDataException e) {
             System.err.println("Некорректные данные: " + e.getMessage());
             System.exit(1);
-        } catch (RuntimeException e) {
-            System.err.println("Непредвиденная ошибка: " + e.getMessage());
-            System.exit(1);
         }
     }
 

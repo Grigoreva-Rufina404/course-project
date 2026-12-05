@@ -260,11 +260,6 @@ int main() {
         return 1;
     }
 
-    catch (const std::exception& e) {
-        std::cerr << "Unexpected error: " << e.what() << "\n";
-        return 1;
-    }
-
     return 0;
 
 }

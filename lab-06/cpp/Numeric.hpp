@@ -2,11 +2,11 @@
 
 #include <concepts>
 
-// Концепт для числовых типов
+// РљРѕРЅС†РµРїС‚ РґР»СЏ С‡РёСЃР»РѕРІС‹С… С‚РёРїРѕРІ
 template <typename T>
 concept Numeric = std::integral<T> || std::floating_point<T>;
 
-// Шаблонная функция расчёта процента
+// РЁР°Р±Р»РѕРЅРЅР°СЏ С„СѓРЅРєС†РёСЏ СЂР°СЃС‡С‘С‚Р° РїСЂРѕС†РµРЅС‚Р°
 template <Numeric T>
 double Percent(T part, T total) {
     if (total == 0) {

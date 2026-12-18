@@ -2,7 +2,7 @@
 
 #include<string_view>
 
-// Θνςεπτειρ
+// ΠΠ½Ρ‚ΠµΡ€Ρ„ΠµΠΉΡ
 class IEquipped
 {
 public:

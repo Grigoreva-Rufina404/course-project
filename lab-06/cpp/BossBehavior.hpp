@@ -2,7 +2,7 @@
 
 #include "IEnemyBehavior.hpp"
 
-// Поведение босса
+// РџРѕРІРµРґРµРЅРёРµ Р±РѕСЃСЃР°
 class BossBehavior : public IEnemyBehavior {
 private:
 	static constexpr int ENEMY_DAMAGE = 145;

@@ -7,7 +7,7 @@
 #include "BaseItem.hpp"
 #include "IEquipped.hpp"
 
-// Класс брони
+// РљР»Р°СЃСЃ Р±СЂРѕРЅРё
 class Armor final : public BaseItem, public IEquipped {
 private:
 	bool m_equipped{ false };
@@ -23,14 +23,14 @@ public:
 
 	~Armor() noexcept override;
 
-	// Реализация использования и описания брони
+	// Р РµР°Р»РёР·Р°С†РёСЏ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ Рё РѕРїРёСЃР°РЅРёСЏ Р±СЂРѕРЅРё
 	void Use() const override;
 	std::string Describe() const override;
 
-	// Невиртуальный метод
+	// РќРµРІРёСЂС‚СѓР°Р»СЊРЅС‹Р№ РјРµС‚РѕРґ
 	std::string GetKind() const;
 
-	// Создаёт копию объекта Armor и возвращает её через указатель на базовый класс BaseItem
+	// РЎРѕР·РґР°С‘С‚ РєРѕРїРёСЋ РѕР±СЉРµРєС‚Р° Armor Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РµС‘ С‡РµСЂРµР· СѓРєР°Р·Р°С‚РµР»СЊ РЅР° Р±Р°Р·РѕРІС‹Р№ РєР»Р°СЃСЃ BaseItem
 	std::unique_ptr<BaseItem> Clone() const override;
 
 	void Equip(std::string_view player) override;

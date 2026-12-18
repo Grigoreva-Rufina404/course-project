@@ -2,7 +2,7 @@
 
 #include "IEnemyBehavior.hpp"
 
-// Поведение мини-босса
+// РџРѕРІРµРґРµРЅРёРµ РјРёРЅРё-Р±РѕСЃСЃР°
 class MiniBossBehavior : public IEnemyBehavior {
 private:
 	static constexpr int ENEMY_DAMAGE = 98;

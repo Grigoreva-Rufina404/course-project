@@ -7,7 +7,7 @@
 
 #include "BaseItem.hpp"
 
-// Шаблонное хранилище игровых предметов
+// РЁР°Р±Р»РѕРЅРЅРѕРµ С…СЂР°РЅРёР»РёС‰Рµ РёРіСЂРѕРІС‹С… РїСЂРµРґРјРµС‚РѕРІ
 template <typename T>
     requires std::derived_from<T, BaseItem>
 class LootContainer {
@@ -15,17 +15,17 @@ private:
     std::vector<std::unique_ptr<T>> m_items;
 
 public:
-    // Добавление предмета
+    // Р”РѕР±Р°РІР»РµРЅРёРµ РїСЂРµРґРјРµС‚Р°
     void Add(std::unique_ptr<T> item) {
         m_items.push_back(std::move(item));
     }
 
-    // Получение количества предметов
+    // РџРѕР»СѓС‡РµРЅРёРµ РєРѕР»РёС‡РµСЃС‚РІР° РїСЂРµРґРјРµС‚РѕРІ
     std::size_t Size() const {
         return m_items.size();
     }
 
-    // Шаблонный метод для обработки предметов
+    // РЁР°Р±Р»РѕРЅРЅС‹Р№ РјРµС‚РѕРґ РґР»СЏ РѕР±СЂР°Р±РѕС‚РєРё РїСЂРµРґРјРµС‚РѕРІ
     template <typename Action>
         requires std::invocable<Action, const T&>
     void ForEach(Action action) const {

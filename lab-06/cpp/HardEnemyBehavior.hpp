@@ -2,7 +2,7 @@
 
 #include "IEnemyBehavior.hpp"
 
-// Поведение сложного врага
+// РџРѕРІРµРґРµРЅРёРµ СЃР»РѕР¶РЅРѕРіРѕ РІСЂР°РіР°
 class HardEnemyBehavior : public IEnemyBehavior {
 private:
 	static constexpr int ENEMY_DAMAGE = 64;

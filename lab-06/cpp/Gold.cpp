@@ -2,38 +2,38 @@
 
 #include <iostream>
 
-// Конструктор
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ
 Gold::Gold(int amount)
     : m_amount(amount) {
 }
 
-// Получение количества монет
+// РџРѕР»СѓС‡РµРЅРёРµ РєРѕР»РёС‡РµСЃС‚РІР° РјРѕРЅРµС‚
 int Gold::GetAmount() const {
     return m_amount;
 }
 
-// Сложение двух сумм
+// РЎР»РѕР¶РµРЅРёРµ РґРІСѓС… СЃСѓРјРј
 Gold Gold::operator+(const Gold& other) const {
     return Gold(m_amount + other.m_amount);
 }
 
-// Добавление суммы к текущему объекту
+// Р”РѕР±Р°РІР»РµРЅРёРµ СЃСѓРјРјС‹ Рє С‚РµРєСѓС‰РµРјСѓ РѕР±СЉРµРєС‚Сѓ
 Gold& Gold::operator+=(const Gold& other) {
     m_amount += other.m_amount;
     return *this;
 }
 
-// Проверка равенства сумм
+// РџСЂРѕРІРµСЂРєР° СЂР°РІРµРЅСЃС‚РІР° СЃСѓРјРј
 bool Gold::operator==(const Gold& other) const {
     return m_amount == other.m_amount;
 }
 
-// Трёхстороннее сравнение сумм
+// РўСЂС‘С…СЃС‚РѕСЂРѕРЅРЅРµРµ СЃСЂР°РІРЅРµРЅРёРµ СЃСѓРјРј
 std::strong_ordering Gold::operator<=>(const Gold& other) const {
     return m_amount <=> other.m_amount;
 }
 
-// Вывод количества монет
+// Р’С‹РІРѕРґ РєРѕР»РёС‡РµСЃС‚РІР° РјРѕРЅРµС‚
 std::ostream& operator<<(std::ostream& out, const Gold& gold) {
     out << gold.m_amount << " gold";
     return out;

@@ -5,7 +5,7 @@
 #include "InvalidGameData.hpp"
 #include "Armor.hpp"
 
-// Конструктор с параметрами
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё
 Armor::Armor(std::string name, int defense) : BaseItem(std::move(name)), m_defense{ defense } {
 	if (m_defense < 0) {
 		throw InvalidGameData{ "Armor defense cannot be negative" };
@@ -14,23 +14,23 @@ Armor::Armor(std::string name, int defense) : BaseItem(std::move(name)), m_defen
 	std::cout << "The Armor created: " << m_name << "\n";
 }
 
-// Конструктор по умолчанию
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
 Armor::Armor() : BaseItem(), m_defense{ 5 } {
 	std::cout << "The Armor created: " << m_name << "\n";
 }
 
-// Деструктор
+// Р”РµСЃС‚СЂСѓРєС‚РѕСЂ
 Armor::~Armor() noexcept {
 	std::cout << "The Armor is destroyed: " << m_name << "\n";
 }
 
-// Выводит информацию об использовании брони и ее защите
+// Р’С‹РІРѕРґРёС‚ РёРЅС„РѕСЂРјР°С†РёСЋ РѕР± РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРё Р±СЂРѕРЅРё Рё РµРµ Р·Р°С‰РёС‚Рµ
 void Armor::Use() const {
 	std::cout << "You used the armor: " << m_name << "\n";
 	std::cout << "Armor provided protection: " << m_defense << "\n";
 }
 
-// Формирует описание брони
+// Р¤РѕСЂРјРёСЂСѓРµС‚ РѕРїРёСЃР°РЅРёРµ Р±СЂРѕРЅРё
 std::string Armor::Describe() const {
 	return BaseItem::Describe() +
 		", defense: " + std::to_string(m_defense);
@@ -40,7 +40,7 @@ std::string Armor::GetKind() const {
 	return "Armor";
 }
 
-// Создаёт полную копию текущего объекта Armor
+// РЎРѕР·РґР°С‘С‚ РїРѕР»РЅСѓСЋ РєРѕРїРёСЋ С‚РµРєСѓС‰РµРіРѕ РѕР±СЉРµРєС‚Р° Armor
 std::unique_ptr<BaseItem> Armor::Clone() const {
 	return std::make_unique<Armor>(*this);
 }

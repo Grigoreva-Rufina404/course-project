@@ -3,7 +3,7 @@
 #include <compare>
 #include <iosfwd>
 
-// Класс игровой валюты
+// РљР»Р°СЃСЃ РёРіСЂРѕРІРѕР№ РІР°Р»СЋС‚С‹
 class Gold {
 private:
     int m_amount;
@@ -13,14 +13,14 @@ public:
 
     int GetAmount() const;
 
-    // Арифметические операторы
+    // РђСЂРёС„РјРµС‚РёС‡РµСЃРєРёРµ РѕРїРµСЂР°С‚РѕСЂС‹
     Gold operator+(const Gold& other) const;
     Gold& operator+=(const Gold& other);
 
-    // Операторы сравнения
+    // РћРїРµСЂР°С‚РѕСЂС‹ СЃСЂР°РІРЅРµРЅРёСЏ
     bool operator==(const Gold& other) const;
     std::strong_ordering operator<=>(const Gold& other) const;
 
-    // Дружественный оператор вывода
+    // Р”СЂСѓР¶РµСЃС‚РІРµРЅРЅС‹Р№ РѕРїРµСЂР°С‚РѕСЂ РІС‹РІРѕРґР°
     friend std::ostream& operator<<(std::ostream& out, const Gold& gold);
 };

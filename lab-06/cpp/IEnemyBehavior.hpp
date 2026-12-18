@@ -2,7 +2,7 @@
 
 #include<memory>
 
-// Интерфейс поведения врага
+// РРЅС‚РµСЂС„РµР№СЃ РїРѕРІРµРґРµРЅРёСЏ РІСЂР°РіР°
 class IEnemyBehavior {
 public:
 	virtual ~IEnemyBehavior() noexcept = default;

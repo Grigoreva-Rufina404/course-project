@@ -19,6 +19,7 @@
 #include "MiniBossBehavior.hpp"
 #include "EasyEnemyBehavior.hpp"
 #include "HardEnemyBehavior.hpp"
+#include "Gold.hpp"
 
 // Структура для демонстрации поверхностного копирования
 struct ShallowCopyDemo {
@@ -246,6 +247,32 @@ int main() {
             std::cout << "Item not found by index\n";
         }
 
+        // Демонстрация перегрузки операторов
+        std::cout << "\n=== Operator overloading ===\n";
+
+        Gold reward(100);
+        Gold treasure(50);
+
+        // Сложение
+        Gold total = reward + treasure;
+        std::cout << "Total gold: " << total << "\n";
+
+        // Составной оператор сложения
+        total += Gold(25);
+        std::cout << "After adding 25 gold: " << total << "\n";
+
+        // Сравнение на равенство
+        if (reward == treasure) {
+            std::cout << "Rewards are equal\n";
+        }
+        else {
+            std::cout << "Rewards are different\n";
+        }
+
+        // Трёхстороннее сравнение
+        if (reward > treasure) {
+            std::cout << "Reward is greater than treasure\n";
+        }
 
         // Демонстрация обработки исключений
         std::cout << "\n=== Exception handling ===\n";

@@ -133,6 +133,7 @@
     <ClCompile Include="Consumable.cpp" />
     <ClCompile Include="EasyEnemyBehavior.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Gold.cpp" />
     <ClCompile Include="HardEnemyBehavior.cpp" />
     <ClCompile Include="InvalidGameData.cpp" />
     <ClCompile Include="Inventory.cpp" />
@@ -149,6 +150,7 @@
     <ClInclude Include="Consumable.hpp" />
     <ClInclude Include="EasyEnemyBehavior.hpp" />
     <ClInclude Include="Enemy.hpp" />
+    <ClInclude Include="Gold.hpp" />
     <ClInclude Include="HardEnemyBehavior.hpp" />
     <ClInclude Include="IEnemyBehavior.hpp" />
     <ClInclude Include="IEquipped.hpp" />

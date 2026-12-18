@@ -1,4 +1,5 @@
 #pragma once
+#include <iosfwd>
 #include <string>
 #include <memory>
 
@@ -29,4 +30,5 @@ public:
 	virtual std::unique_ptr<BaseItem> Clone() const = 0;
 	
 	const std::string& GetName() const;
+	friend std::ostream& operator<<(std::ostream& out, const BaseItem& item);
 };

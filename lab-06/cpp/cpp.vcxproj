@@ -158,6 +158,7 @@
     <ClInclude Include="Inventory.hpp" />
     <ClInclude Include="InventoryFullError.hpp" />
     <ClInclude Include="MiniBossBehavior.hpp" />
+    <ClInclude Include="Numeric.hpp" />
     <ClInclude Include="Player.hpp" />
     <ClInclude Include="QuestItem.hpp" />
     <ClInclude Include="Weapon.hpp" />

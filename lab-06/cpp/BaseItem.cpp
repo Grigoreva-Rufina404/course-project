@@ -1,5 +1,6 @@
 #include <iostream>
 #include <utility>
+#include <ostream>
 
 #include "InvalidGameData.hpp"
 #include "BaseItem.hpp"
@@ -36,4 +37,9 @@ std::string BaseItem::GetKind() const {
 
 const std::string& BaseItem::GetName() const {
 	return m_name;
+}
+
+std::ostream& operator<<(std::ostream& out, const BaseItem& item) {
+	out << item.Describe();
+	return out;
 }

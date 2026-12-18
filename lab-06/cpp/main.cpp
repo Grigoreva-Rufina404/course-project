@@ -20,6 +20,8 @@
 #include "EasyEnemyBehavior.hpp"
 #include "HardEnemyBehavior.hpp"
 #include "Gold.hpp"
+#include "Numeric.hpp"
+#include "LootContainer.hpp"
 
 // Структура для демонстрации поверхностного копирования
 struct ShallowCopyDemo {
@@ -273,6 +275,52 @@ int main() {
         if (reward > treasure) {
             std::cout << "Reward is greater than treasure\n";
         }
+
+        // Демонстрация дружественного оператора вывода
+        std::cout << "\n=== Friend function ===\n";
+
+        std::cout << "Weapon: " << sword << "\n";
+        std::cout << "Armor: " << armor << "\n";
+
+        // Демонстрация шаблонной функции
+        std::cout << "\n=== Template function ===\n";
+
+        int usedSlots = 3;
+        int totalSlots = 10;
+
+        std::cout << "Inventory capacity: " << Percent(usedSlots, totalSlots) << "%\n";
+
+        double currentHealth = 75.0;
+        double maxHealth = 100.0;
+
+        std::cout << "Player health: " << Percent(currentHealth, maxHealth) << "%\n";
+
+        // Демонстрация шаблонного класса
+        std::cout << "\n=== Template class ===\n";
+
+        // Хранилище оружия
+        LootContainer<Weapon> weapons;
+
+        weapons.Add(std::make_unique<Weapon>("Iron sword", 30));
+        weapons.Add(std::make_unique<Weapon>("Steel axe", 45));
+
+        std::cout << "Weapons count: " << weapons.Size() << "\n";
+
+        weapons.ForEach([](const Weapon& weapon) {
+            std::cout << weapon.Describe() << "\n";
+            });
+
+        // Хранилище брони
+        LootContainer<Armor> armors;
+
+        armors.Add(std::make_unique<Armor>("Leather armor", 15));
+        armors.Add(std::make_unique<Armor>("Steel armor", 35));
+
+        std::cout << "Armors count: " << armors.Size() << "\n";
+
+        armors.ForEach([](const Armor& armor) {
+            std::cout << armor.Describe() << "\n";
+            });
 
         // Демонстрация обработки исключений
         std::cout << "\n=== Exception handling ===\n";
